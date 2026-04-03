@@ -1,0 +1,18 @@
+{
+  "name": "unary_add",
+  "alphabet": ["1", "+", "."],
+  "blank": ".",
+  "states": ["seek_plus", "finish", "HALT"],
+  "initial": "seek_plus",
+  "finals": ["HALT"],
+  "transitions": {
+    "seek_plus": [
+      { "read": "1", "to_state": "seek_plus", "write": "1", "action": "RIGHT" },
+      { "read": "+", "to_state": "finish", "write": ".", "action": "RIGHT" }
+    ],
+    "finish": [
+      { "read": "1", "to_state": "finish", "write": "1", "action": "RIGHT" },
+      { "read": ".", "to_state": "HALT", "write": ".", "action": "RIGHT" }
+    ]
+  }
+}

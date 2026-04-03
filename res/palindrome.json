@@ -1,0 +1,76 @@
+{
+  "name": "palindrome",
+  "alphabet": ["a", "b", "X", "Y", "y", "n", "."],
+  "blank": ".",
+  "states": [
+    "start",
+    "mark_a",
+    "mark_b",
+    "check_a",
+    "check_b",
+    "to_start",
+    "accept_seek_end",
+    "reject_seek_end",
+    "HALT"
+  ],
+  "initial": "start",
+  "finals": ["HALT"],
+  "transitions": {
+    "start": [
+      { "read": "X", "to_state": "start", "write": "X", "action": "RIGHT" },
+      { "read": "Y", "to_state": "start", "write": "Y", "action": "RIGHT" },
+      { "read": "a", "to_state": "mark_a", "write": "X", "action": "RIGHT" },
+      { "read": "b", "to_state": "mark_b", "write": "Y", "action": "RIGHT" },
+      { "read": ".", "to_state": "HALT", "write": "y", "action": "RIGHT" }
+    ],
+    "mark_a": [
+      { "read": "a", "to_state": "mark_a", "write": "a", "action": "RIGHT" },
+      { "read": "b", "to_state": "mark_a", "write": "b", "action": "RIGHT" },
+      { "read": "X", "to_state": "mark_a", "write": "X", "action": "RIGHT" },
+      { "read": "Y", "to_state": "mark_a", "write": "Y", "action": "RIGHT" },
+      { "read": ".", "to_state": "check_a", "write": ".", "action": "LEFT" }
+    ],
+    "mark_b": [
+      { "read": "a", "to_state": "mark_b", "write": "a", "action": "RIGHT" },
+      { "read": "b", "to_state": "mark_b", "write": "b", "action": "RIGHT" },
+      { "read": "X", "to_state": "mark_b", "write": "X", "action": "RIGHT" },
+      { "read": "Y", "to_state": "mark_b", "write": "Y", "action": "RIGHT" },
+      { "read": ".", "to_state": "check_b", "write": ".", "action": "LEFT" }
+    ],
+    "check_a": [
+      { "read": "X", "to_state": "check_a", "write": "X", "action": "LEFT" },
+      { "read": "Y", "to_state": "check_a", "write": "Y", "action": "LEFT" },
+      { "read": "a", "to_state": "to_start", "write": "X", "action": "LEFT" },
+      { "read": "b", "to_state": "reject_seek_end", "write": "b", "action": "RIGHT" },
+      { "read": ".", "to_state": "accept_seek_end", "write": ".", "action": "RIGHT" }
+    ],
+    "check_b": [
+      { "read": "X", "to_state": "check_b", "write": "X", "action": "LEFT" },
+      { "read": "Y", "to_state": "check_b", "write": "Y", "action": "LEFT" },
+      { "read": "b", "to_state": "to_start", "write": "Y", "action": "LEFT" },
+      { "read": "a", "to_state": "reject_seek_end", "write": "a", "action": "RIGHT" },
+      { "read": ".", "to_state": "accept_seek_end", "write": ".", "action": "RIGHT" }
+    ],
+    "to_start": [
+      { "read": "a", "to_state": "to_start", "write": "a", "action": "LEFT" },
+      { "read": "b", "to_state": "to_start", "write": "b", "action": "LEFT" },
+      { "read": "X", "to_state": "to_start", "write": "X", "action": "LEFT" },
+      { "read": "Y", "to_state": "to_start", "write": "Y", "action": "LEFT" },
+      { "read": ".", "to_state": "start", "write": ".", "action": "RIGHT" }
+    ],
+    "accept_seek_end": [
+      { "read": "a", "to_state": "accept_seek_end", "write": "a", "action": "RIGHT" },
+      { "read": "b", "to_state": "accept_seek_end", "write": "b", "action": "RIGHT" },
+      { "read": "X", "to_state": "accept_seek_end", "write": "X", "action": "RIGHT" },
+      { "read": "Y", "to_state": "accept_seek_end", "write": "Y", "action": "RIGHT" },
+      { "read": ".", "to_state": "HALT", "write": "y", "action": "RIGHT" }
+    ],
+    "reject_seek_end": [
+      { "read": "a", "to_state": "reject_seek_end", "write": "a", "action": "RIGHT" },
+      { "read": "b", "to_state": "reject_seek_end", "write": "b", "action": "RIGHT" },
+      { "read": "X", "to_state": "reject_seek_end", "write": "X", "action": "RIGHT" },
+      { "read": "Y", "to_state": "reject_seek_end", "write": "Y", "action": "RIGHT" },
+      { "read": ".", "to_state": "HALT", "write": "n", "action": "RIGHT" }
+    ]
+  }
+}

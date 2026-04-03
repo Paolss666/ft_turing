@@ -1,0 +1,50 @@
+{
+  "name": "meta_unary_add_runner",
+  "alphabet": ["A", "S", "T", "I", "q", "f", "H", "R", "1", "+", ".", "|", "_"],
+  "blank": "_",
+  "states": ["v0", "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12", "v13", "v14", "v15", "v16", "v17", "v18", "v19", "v20", "v21", "v22", "v23", "v24", "v25", "v26", "v27", "v28", "v29", "v30", "v31", "seek_plus", "finish", "HALT"],
+  "initial": "v0",
+  "finals": ["HALT"],
+  "transitions": {
+    "v0": [ { "read": "A", "to_state": "v1", "write": "A", "action": "RIGHT" } ],
+    "v1": [ { "read": "1", "to_state": "v2", "write": "1", "action": "RIGHT" } ],
+    "v2": [ { "read": "+", "to_state": "v3", "write": "+", "action": "RIGHT" } ],
+    "v3": [ { "read": ".", "to_state": "v4", "write": ".", "action": "RIGHT" } ],
+    "v4": [ { "read": "|", "to_state": "v5", "write": "|", "action": "RIGHT" } ],
+    "v5": [ { "read": "S", "to_state": "v6", "write": "S", "action": "RIGHT" } ],
+    "v6": [ { "read": "q", "to_state": "v7", "write": "q", "action": "RIGHT" } ],
+    "v7": [ { "read": "f", "to_state": "v8", "write": "f", "action": "RIGHT" } ],
+    "v8": [ { "read": "H", "to_state": "v9", "write": "H", "action": "RIGHT" } ],
+    "v9": [ { "read": "|", "to_state": "v10", "write": "|", "action": "RIGHT" } ],
+    "v10": [ { "read": "T", "to_state": "v11", "write": "T", "action": "RIGHT" } ],
+    "v11": [ { "read": "q", "to_state": "v12", "write": "q", "action": "RIGHT" } ],
+    "v12": [ { "read": "1", "to_state": "v13", "write": "1", "action": "RIGHT" } ],
+    "v13": [ { "read": "q", "to_state": "v14", "write": "q", "action": "RIGHT" } ],
+    "v14": [ { "read": "1", "to_state": "v15", "write": "1", "action": "RIGHT" } ],
+    "v15": [ { "read": "R", "to_state": "v16", "write": "R", "action": "RIGHT" } ],
+    "v16": [ { "read": "q", "to_state": "v17", "write": "q", "action": "RIGHT" } ],
+    "v17": [ { "read": "+", "to_state": "v18", "write": "+", "action": "RIGHT" } ],
+    "v18": [ { "read": "f", "to_state": "v19", "write": "f", "action": "RIGHT" } ],
+    "v19": [ { "read": ".", "to_state": "v20", "write": ".", "action": "RIGHT" } ],
+    "v20": [ { "read": "R", "to_state": "v21", "write": "R", "action": "RIGHT" } ],
+    "v21": [ { "read": "f", "to_state": "v22", "write": "f", "action": "RIGHT" } ],
+    "v22": [ { "read": "1", "to_state": "v23", "write": "1", "action": "RIGHT" } ],
+    "v23": [ { "read": "f", "to_state": "v24", "write": "f", "action": "RIGHT" } ],
+    "v24": [ { "read": "1", "to_state": "v25", "write": "1", "action": "RIGHT" } ],
+    "v25": [ { "read": "R", "to_state": "v26", "write": "R", "action": "RIGHT" } ],
+    "v26": [ { "read": "f", "to_state": "v27", "write": "f", "action": "RIGHT" } ],
+    "v27": [ { "read": ".", "to_state": "v28", "write": ".", "action": "RIGHT" } ],
+    "v28": [ { "read": ".", "to_state": "v29", "write": ".", "action": "RIGHT" } ],
+    "v29": [ { "read": "H", "to_state": "v30", "write": "H", "action": "RIGHT" } ],
+    "v30": [ { "read": "|", "to_state": "v31", "write": "|", "action": "RIGHT" } ],
+    "v31": [ { "read": "I", "to_state": "seek_plus", "write": "I", "action": "RIGHT" } ],
+    "seek_plus": [
+      { "read": "1", "to_state": "seek_plus", "write": "1", "action": "RIGHT" },
+      { "read": "+", "to_state": "finish", "write": ".", "action": "RIGHT" }
+    ],
+    "finish": [
+      { "read": "1", "to_state": "finish", "write": "1", "action": "RIGHT" },
+      { "read": ".", "to_state": "HALT", "write": ".", "action": "RIGHT" }
+    ]
+  }
+}

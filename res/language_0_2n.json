@@ -1,0 +1,42 @@
+{
+  "name": "language_0_2n",
+  "alphabet": ["0", "X", "y", "n", "."],
+  "blank": ".",
+  "states": [
+    "start",
+    "need_second",
+    "go_back",
+    "accept_seek_end",
+    "reject_seek_end",
+    "HALT"
+  ],
+  "initial": "start",
+  "finals": ["HALT"],
+  "transitions": {
+    "start": [
+      { "read": "X", "to_state": "start", "write": "X", "action": "RIGHT" },
+      { "read": "0", "to_state": "need_second", "write": "X", "action": "RIGHT" },
+      { "read": ".", "to_state": "HALT", "write": "y", "action": "RIGHT" }
+    ],
+    "need_second": [
+      { "read": "X", "to_state": "need_second", "write": "X", "action": "RIGHT" },
+      { "read": "0", "to_state": "go_back", "write": "X", "action": "LEFT" },
+      { "read": ".", "to_state": "reject_seek_end", "write": ".", "action": "RIGHT" }
+    ],
+    "go_back": [
+      { "read": "0", "to_state": "go_back", "write": "0", "action": "LEFT" },
+      { "read": "X", "to_state": "go_back", "write": "X", "action": "LEFT" },
+      { "read": ".", "to_state": "start", "write": ".", "action": "RIGHT" }
+    ],
+    "accept_seek_end": [
+      { "read": "0", "to_state": "accept_seek_end", "write": "0", "action": "RIGHT" },
+      { "read": "X", "to_state": "accept_seek_end", "write": "X", "action": "RIGHT" },
+      { "read": ".", "to_state": "HALT", "write": "y", "action": "RIGHT" }
+    ],
+    "reject_seek_end": [
+      { "read": "0", "to_state": "reject_seek_end", "write": "0", "action": "RIGHT" },
+      { "read": "X", "to_state": "reject_seek_end", "write": "X", "action": "RIGHT" },
+      { "read": ".", "to_state": "HALT", "write": "n", "action": "RIGHT" }
+    ]
+  }
+}
